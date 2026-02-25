@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fayeus Consulting | Notary & Strategic Support</title>
+    <meta name="description" content="Veteran-Owned professional notary and consulting services designed to move you forward with confidence.">
+    <style>
+        :root {
+            /* Branding colors from your flyer */
+            --primary-blue: #0a429b; 
+            --gold-accent: #d4af37;
+            --sky-blue: #e1f5fe;
+            --dark-text: #1a1a1a;
+            --white: #ffffff;
+            --legal-gray: #f9f9f9;
+        }
+
+        * { box-sizing: border-box; }
+        body { font-family: 'Times New Roman', Times, serif; margin: 0; color: var(--dark-text); line-height: 1.6; scroll-behavior: smooth; }
+        
+        /* Navigation */
+        header { background: var(--primary-blue); color: white; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; border-bottom: 3px solid var(--gold-accent); }
+        .logo { font-size: 1.8rem; font-style: italic; font-weight: bold; color: var(--gold-accent); }
+        nav a { color: white; text-decoration: none; margin-left: 20px; font-weight: 500; font-family: 'Segoe UI', sans-serif; transition: 0.3s; }
+        nav a:hover { color: var(--gold-accent); }
+
+        /* Hero Section - Matching Flyer Aesthetic */
+        .hero { 
+            background: linear-gradient(rgba(10, 66, 155, 0.7), rgba(10, 66, 155, 0.7)), url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1200&q=80'); 
+            height: 70vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: white; padding: 0 20px;
+        }
+        .hero h1 { font-size: 3.5rem; margin: 0; font-style: italic; letter-spacing: 1px; }
+        .hero h2 { font-size: 1.5rem; color: var(--gold-accent); margin: 15px 0; font-weight: normal; font-family: 'Segoe UI', sans-serif; }
+        
+        /* General Layout */
+        section { padding: 80px 10%; }
+        h2.section-title { text-align: center; color: var(--primary-blue); font-size: 2.2rem; margin-bottom: 40px; border-bottom: 2px solid var(--gold-accent); display: block; padding-bottom: 10px; width: 100%; }
+
+        .btn { background: var(--gold-accent); color: var(--primary-blue); padding: 14px 35px; text-decoration: none; border-radius: 5px; font-weight: bold; border: none; cursor: pointer; font-size: 1.1rem; box-shadow: 0 4px 15px rgba(0,0,0,0.2); transition: 0.3s; display: inline-block; font-family: 'Segoe UI', sans-serif; }
+        .btn:hover { transform: translateY(-3px); background: #f1c40f; box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
+
+        /* Flyer Feature Grid */
+        .flyer-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 40px; }
+        .feature-box { padding: 30px; background: var(--sky-blue); border-radius: 15px; border: 1px solid var(--primary-blue); text-align: center; transition: 0.3s; }
+        .feature-box:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .feature-box h3 { color: var(--primary-blue); margin-top: 0; border-bottom: 1px solid var(--gold-accent); padding-bottom: 10px; }
+
+        /* Career Tools Tool */
+        .tools-container { background: white; border-radius: 15px; padding: 35px; box-shadow: 0 15px 40px rgba(0,0,0,0.1); border-top: 6px solid var(--primary-blue); }
+        .tool-nav { display: flex; gap: 10px; margin-bottom: 25px; justify-content: center; flex-wrap: wrap; }
+        .tool-nav button { padding: 10px 20px; border: 1px solid #ddd; border-radius: 5px; cursor: pointer; font-weight: bold; background: white; transition: 0.3s; }
+        .tool-nav button.active { background: var(--primary-blue); color: white; border-color: var(--primary-blue); }
+        
+        .privacy-banner { background: #e6f7ff; border-left: 5px solid #1890ff; padding: 15px; margin-bottom: 25px; font-size: 0.85rem; color: #0050b3; font-family: 'Segoe UI', sans-serif; }
+
+        input, textarea { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; font-family: inherit; font-size: 1rem; }
+
+        /* Portfolio Grid */
+        .design-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; }
+        .design-item { aspect-ratio: 1/1; border-radius: 8px; overflow: hidden; position: relative; border: 2px solid var(--gold-accent); background: #eee; }
+        .design-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .design-item:hover img { transform: scale(1.1); }
+        .design-overlay { position: absolute; bottom: 0; background: rgba(10, 66, 155, 0.9); color: white; width: 100%; padding: 8px; font-size: 0.8rem; text-align: center; font-weight: bold; }
+
+        /* Alabama Checklist */
+        .checklist-box { background: var(--sky-blue); padding: 25px; border-radius: 12px; border-left: 6px solid var(--gold-accent); margin: 30px 0; }
+        .checklist-box h4 { margin-top: 0; color: var(--primary-blue); font-size: 1.3rem; }
+        .checklist-box ul { list-style-type: '✔️ '; padding-left: 20px; }
+        .checklist-box li { margin-bottom: 10px; font-weight: bold; }
+
+        footer { background: var(--primary-blue); color: white; padding: 50px 10%; text-align: center; border-top: 5px solid var(--gold-accent); }
+        .footer-phone { font-size: 1.8rem; color: var(--gold-accent); font-weight: bold; margin-bottom: 10px; display: block; text-decoration: none; }
+
+        .legal-notice { font-size: 0.75rem; background: var(--legal-gray); padding: 25px; margin-top: 40px; color: #666; text-align: left; line-height: 1.5; border: 1px solid #ddd; border-radius: 5px; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            section { padding: 50px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">Fayeus Consulting</div>
+    <nav>
+        <a href="#about">About</a>
+        <a href="#designs">Portfolio</a>
+        <a href="#tools">Resources</a>
+        <a href="#admin">Admin</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Fayeus Consulting</h1>
+    <h2>"A Vision to Help. A Commitment to Serve."</h2>
+    <p style="font-size: 1.25rem; max-width: 800px;">Professional Notary and Consulting Services designed to move you forward with confidence.</p>
+    <a href="tel:2054630217" class="btn">Call Today: 205-463-0217</a>
+</section>
+
+<section id="about">
+    <h2 class="section-title">Accuracy. Integrity. Excellence.</h2>
+    <p style="text-align: center; font-size: 1.2rem; max-width: 900px; margin: 0 auto; color: #444;">
+        Whether you need reliable document notarization or strategic business support, we deliver precision every time. 
+        Your goals matter. Your documents matter. Your future matters.
+    </p>
+
+    <div class="flyer-features">
+        <div class="feature-box">
+            <h3>Mobile & Convenient</h3>
+            <p>On-site services delivered directly to your home, office, or neutral meeting location.</p>
+        </div>
+        <div class="feature-box">
+            <h3>Professional Notary</h3>
+            <p>Certified Alabama Notarial acts including Acknowledgments, Oaths, and Affirmations.</p>
+        </div>
+        <div class="feature-box">
+            <h3>Strategic Consulting</h3>
+            <p>Leveraging Veteran leadership to provide operational roadmaps and marketing solutions.</p>
+        </div>
+    </div>
+</section>
+
+<section id="designs">
+    <h2 class="section-title">Our Designs & Marketing Portfolio</h2>
+    <div class="design-grid" id="portfolioContainer">
+        </div>
+</section>
+
+<section id="tools" style="background: var(--sky-blue);">
+    <h2 class="section-title">Career & Legal Resources</h2>
+    
+    <div style="display: flex; flex-wrap: wrap; gap: 40px;">
+        <div style="flex: 2; min-width: 320px;">
+            <div class="tools-container">
+                <div class="tool-nav" id="toolTabs">
+                    <button onclick="updateTool('Professional')" class="active">Professional</button>
+                    <button onclick="updateTool('Executive')">Executive</button>
+                    <button onclick="updateTool('CoverLetter')">Cover Letter</button>
+                </div>
+                <div class="privacy-banner">
+                    🛡️ <strong>Privacy Shield:</strong> No data is stored on our servers. Processing is 100% local to your browser.
+                </div>
+                <input type="text" id="resName" placeholder="Full Name">
+                <input type="text" id="resContact" placeholder="Phone | Email | LinkedIn">
+                <input type="text" id="resTarget" placeholder="Target Job Title">
+                
+                <div id="execField" style="display:none;">
+                    <textarea id="resBoard" placeholder="Board Memberships & Advisory Roles..." style="height: 60px;"></textarea>
+                </div>
+
+                <textarea id="resSummary" placeholder="Professional Summary..." style="height: 100px;"></textarea>
+                <textarea id="resExp" placeholder="Key Experience & Quantifiable Achievements (Bullet points)..." style="height: 180px;"></textarea>
+                
+                <button onclick="generateDoc()" class="btn" style="width: 100%;">Generate PDF Document</button>
+            </div>
+        </div>
+
+        <div style="flex: 1; min-width: 280px;">
+            <div class="checklist-box">
+                <h4>Alabama Notary Checklist</h4>
+                <ul>
+                    <li>Valid Government Photo ID</li>
+                    <li>All Pages of Document Present</li>
+                    <li>Do Not Sign until Notary is Present</li>
+                    <li>All Signers Must Be Present</li>
+                </ul>
+                <hr style="border: 0; border-top: 1px solid #ccc; margin: 15px 0;">
+                <p style="font-size: 0.9rem; color: var(--primary-blue);"><strong>Fee:</strong> $10.00 per Notarial Act<br>(Plus travel for Mobile services)</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="admin">
+    <h2 class="section-title">Administrative & Marketing Hub</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+        <div style="background: white; padding: 25px; border: 2px solid var(--primary-blue); border-radius: 10px;">
+            <h4 style="color: var(--primary-blue); border-bottom: 2px solid var(--gold-accent);">Office Tools</h4>
+            <ul style="padding-left: 20px; font-size: 0.95rem;">
+                <li>Mobile Notary Public</li>
+                <li>Secure Global Faxing</li>
+                <li>High-Volume Copying</li>
+                <li>Document Shredding</li>
+            </ul>
+        </div>
+        <div style="background: white; padding: 25px; border: 2px solid var(--primary-blue); border-radius: 10px;">
+            <h4 style="color: var(--primary-blue); border-bottom: 2px solid var(--gold-accent);">Marketing Solutions</h4>
+            <ul style="padding-left: 20px; font-size: 0.95rem;">
+                <li>SEO Strategic Audits</li>
+                <li>Brand Identity Design</li>
+                <li>Business License Filing</li>
+                <li>Passport Photography</li>
+            </ul>
+        </div>
+        <div style="background: white; padding: 25px; border: 2px solid var(--primary-blue); border-radius: 10px;">
+            <h4 style="color: var(--primary-blue); border-bottom: 2px solid var(--gold-accent);">Veteran Support</h4>
+            <ul style="padding-left: 20px; font-size: 0.95rem;">
+                <li><a href="https://www.va.gov" target="_blank">VA Career Portal</a></li>
+                <li><a href="https://www.hireheroesusa.org" target="_blank">Hire Heroes USA</a></li>
+                <li><a href="https://www.va.gov/osdbu/" target="_blank">Veteran Certifications</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="legal-notice">
+        <strong>LEGAL DISCLOSURE:</strong> Fayeus Consulting is a Service-Disabled Veteran-Owned Small Business (SDVOSB). We are not attorneys or a law firm and do not provide legal, financial, or tax advice. Alabama Notary services are provided in strict accordance with Alabama Code § 36-20-70. Standard fees are $10 per act; travel and convenience fees for mobile services are separate. The Career Command Center is a formatting utility and does not guarantee specific employment results.
+    </div>
+</section>
+
+<footer>
+    <a href="tel:2054630217" class="footer-phone">205-463-0217</a>
+    <p style="font-size: 1.1rem;">"Handle the details—so you can focus on success."</p>
+    <p>&copy; 2026 Fayeus Consulting. All Rights Reserved.</p>
+</footer>
+
+<script>
+    // 1. Generate 20-Item Portfolio Grid
+    const port = document.getElementById('portfolioContainer');
+    const items = [
+        "Brand Identity Alpha", "Strategic Roadmap", "Workflow Map 1.0", "Market Entry Analysis", 
+        "Data Heatmap", "SOP Manual Design", "Ad Strategy Case", "Tech Architecture", 
+        "SEO Content Matrix", "Investor Deck", "Logo Evolution", "Supply Chain Audit", 
+        "Resource Dashboard", "User Journey Map", "Compliance Graphic", "Annual Impact Study", 
+        "Digital Pivot Plan", "Veteran Advocacy Asset", "Fayeus Service Map", "Mission Ready Kit"
+    ];
+    for(let i=1; i<=20; i++) {
+        port.innerHTML += `<div class="design-item"><img src="https://picsum.photos/400/400?random=${i}"><div class="design-overlay">${items[i-1]}</div></div>`;
+    }
+
+    // 2. Multi-Mode Tool Logic
+    let currentMode = 'Professional';
+    function updateTool(mode) {
+        currentMode = mode;
+        const btns = document.querySelectorAll('#toolTabs button');
+        btns.forEach(b => b.classList.remove('active'));
+        event.target.classList.add('active');
+        document.getElementById('execField').style.display = (mode === 'Executive') ? 'block' : 'none';
+        
+        if(mode === 'CoverLetter') {
+            document.getElementById('resSummary').placeholder = "Opening & Salutation...";
+            document.getElementById('resExp').placeholder = "Body of the Letter...";
+        } else {
+            document.getElementById('resSummary').placeholder = "Professional Summary...";
+            document.getElementById('resExp').placeholder = "Work History & Achievements...";
+        }
+    }
+
+    function generateDoc() {
+        const name = document.getElementById('resName').value || "Professional Name";
+        const contact = document.getElementById('resContact').value || "";
+        const target = document.getElementById('resTarget').value || "";
+        const summary = document.getElementById('resSummary').value || "";
+        const exp = document.getElementById('resExp').value || "";
+        const board = document.getElementById('resBoard').value || "";
+
+        const win = window.open('', '_blank');
+        win.document.write(`
+            <html><head><title>${name}</title>
+            <style>
+                body { font-family: serif; padding: 50px; line-height: 1.5; color: #333; }
+                h1 { color: #0a429b; border-bottom: 2px solid #d4af37; margin-bottom: 5px; }
+                .meta { font-style: italic; margin-bottom: 20px; }
+                h2 { color: #b21f1f; font-size: 1.1rem; text-transform: uppercase; margin-top: 30px; border-bottom: 1px solid #eee; }
+                pre { white-space: pre-wrap; font-family: inherit; }
+            </style></head>
+            <body>
+                <h1>${name}</h1>
+                <div class="meta">${target} | ${contact}</div>
+                ${currentMode === 'CoverLetter' ? '' : '<h2>Summary</h2>'}
+                <pre>${summary}</pre>
+                ${(currentMode === 'Executive' && board) ? '<h2>Board Experience</h2><pre>'+board+'</pre>' : ''}
+                <h2>${currentMode === 'CoverLetter' ? 'Content' : 'Experience'}</h2>
+                <pre>${exp}</pre>
+                <div style="margin-top:50px; font-size:0.7rem; color:#999;">Securely generated by Fayeus Consulting Career Tools.</div>
+            </body></html>
+        `);
+        win.document.close();
+        win.print();
+    }
+</script>
+
+</body>
+</html>
